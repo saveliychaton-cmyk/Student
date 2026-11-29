@@ -1,0 +1,251 @@
+/* =========================================================
+   ТЕМП: свои стили поверх Bootstrap 5.3 (задание 3)
+   Цвета и шрифты взяты из макета ТЕМП в Figma
+   ========================================================= */
+
+:root {
+  --temp-bg: #101828;        /* тёмно-синий фон */
+  --temp-surface: #1a2436;   /* карточки на тёмном */
+  --temp-line: #2a3546;      /* линии и рамки */
+  --temp-ink: #f4f1ea;       /* светлый текст */
+  --temp-sand: #f4f1ea;      /* светлый фон секций */
+  --temp-lime: #c8f25a;      /* акцент */
+  --temp-olive: #4d6410;     /* акцент на светлом фоне (контраст 6:1) */
+  --temp-muted: #9aa4b2;     /* вторичный текст на тёмном */
+  --temp-muted-dark: #4a5260;/* вторичный текст на светлом */
+
+  /* Переопределяем глобальные переменные Bootstrap */
+  --bs-body-font-family: "Manrope", system-ui, sans-serif;
+  --bs-body-color: var(--temp-bg);
+  --bs-body-bg: var(--temp-sand);
+  --bs-secondary-color: var(--temp-muted-dark);
+  --bs-border-radius: 14px;
+  --bs-border-radius-lg: 28px;
+  --bs-link-color-rgb: 77, 100, 16;
+  --bs-link-hover-color-rgb: 16, 24, 40;
+  --bs-primary-rgb: 200, 242, 90;
+}
+
+h1, h2, h3, .navbar-brand, .price {
+  font-family: "Unbounded", sans-serif;
+}
+
+/* ---------- Навигация ---------- */
+.navbar-temp {
+  background-color: var(--temp-bg);
+  border-bottom: 1px solid var(--temp-line);
+  padding-block: 1rem;
+}
+.navbar-temp .navbar-brand {
+  color: var(--temp-lime);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.navbar-temp .nav-link { color: var(--temp-ink); font-weight: 500; }
+.navbar-temp .nav-link:hover,
+.navbar-temp .nav-link.active { color: var(--temp-lime); }
+.navbar-temp .navbar-text { color: var(--temp-muted); font-size: .875rem; }
+
+/* ---------- Заголовки страницы и блоков ---------- */
+.eyebrow {
+  margin-bottom: .75rem;
+  color: var(--temp-olive);
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.page-title { font-weight: 700; font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.2; }
+
+.component { margin-bottom: 4.5rem; }
+.component-title {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--temp-bg);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.component-title span { color: var(--temp-olive); font-size: 1rem; }
+
+/* ---------- 1. Carousel ---------- */
+.carousel-temp { border-radius: var(--bs-border-radius-lg); overflow: hidden; }
+.carousel-temp .slide {
+  height: 26rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8%;
+}
+.slide-dark { background: var(--temp-bg); }
+.slide-lime { background: var(--temp-lime); }
+.slide-sand { background: #e6e0d2; }
+.slide-img { max-width: 52%; height: auto; transform: rotate(-8deg); }
+.carousel-temp .carousel-caption {
+  left: 8%;
+  right: auto;
+  bottom: 50%;
+  transform: translateY(50%);
+  max-width: 40%;
+  color: var(--temp-ink);
+}
+.carousel-temp .carousel-item:nth-child(2) .carousel-caption,
+.carousel-temp .carousel-item:nth-child(3) .carousel-caption { color: var(--temp-bg); }
+.carousel-temp .carousel-caption h3 { font-size: 2rem; font-weight: 700; }
+.carousel-temp .carousel-caption p { font-size: 1.125rem; }
+/* индикаторы: вытянутые полоски вместо стандартных */
+.carousel-temp .carousel-indicators [data-bs-target] {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--temp-muted);
+}
+/* активная полоска длиннее; тёмная обводка видна и на лаймовом, и на тёмном слайде */
+.carousel-temp .carousel-indicators .active {
+  width: 64px;
+  background-color: var(--temp-lime);
+  box-shadow: 0 0 0 2px var(--temp-bg);
+}
+.carousel-temp .carousel-control-prev,
+.carousel-temp .carousel-control-next { width: 6%; }
+.carousel-temp .carousel-control-prev-icon,
+.carousel-temp .carousel-control-next-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: rgba(16, 24, 40, .7);
+  background-size: 45%;
+}
+
+/* ---------- 2. Buttons ---------- */
+.btn {
+  --bs-btn-font-weight: 700;
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: .85rem;
+  --bs-btn-border-radius: 40px;
+  --bs-btn-border-width: 1.5px;
+}
+.btn-sm { --bs-btn-padding-x: 1.1rem; --bs-btn-padding-y: .45rem; }
+.btn-lg { --bs-btn-padding-x: 2rem; --bs-btn-padding-y: 1.1rem; --bs-btn-font-size: 1.125rem; }
+.btn-primary {
+  --bs-btn-color: var(--temp-bg);
+  --bs-btn-bg: var(--temp-lime);
+  --bs-btn-border-color: var(--temp-lime);
+  --bs-btn-hover-color: var(--temp-bg);
+  --bs-btn-hover-bg: #b4dd45;
+  --bs-btn-hover-border-color: #b4dd45;
+  --bs-btn-active-color: var(--temp-bg);
+  --bs-btn-active-bg: #a3cc36;
+  --bs-btn-active-border-color: #a3cc36;
+  --bs-btn-disabled-color: var(--temp-muted-dark);
+  --bs-btn-disabled-bg: #dfe6c9;
+  --bs-btn-disabled-border-color: #dfe6c9;
+  --bs-btn-focus-shadow-rgb: 200, 242, 90;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--temp-bg);
+  --bs-btn-border-color: var(--temp-bg);
+  --bs-btn-hover-color: var(--temp-bg);
+  --bs-btn-hover-bg: var(--temp-lime);
+  --bs-btn-hover-border-color: var(--temp-lime);
+  --bs-btn-active-bg: var(--temp-lime);
+  --bs-btn-active-border-color: var(--temp-lime);
+  --bs-btn-active-color: var(--temp-bg);
+}
+.btn-dark { --bs-btn-bg: var(--temp-bg); --bs-btn-border-color: var(--temp-bg); }
+.btn-outline-dark {
+  --bs-btn-color: var(--temp-bg);
+  --bs-btn-border-color: var(--temp-bg);
+  --bs-btn-hover-bg: var(--temp-bg);
+  --bs-btn-active-bg: var(--temp-bg);
+}
+.btn-check:checked + .btn-outline-dark { background-color: var(--temp-bg); color: var(--temp-lime); }
+.btn-link { --bs-btn-color: var(--temp-olive); --bs-btn-hover-color: var(--temp-bg); }
+.btn-group > .btn { --bs-btn-border-radius: 14px; min-width: 3.5rem; }
+
+/* ---------- 3. Card ---------- */
+.card-temp {
+  --bs-card-bg: var(--temp-surface);
+  --bs-card-color: var(--temp-ink);
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 28px;
+  --bs-card-inner-border-radius: 20px;
+  --bs-card-spacer-x: 1.75rem;
+  --bs-card-spacer-y: 1.5rem;
+  --bs-card-cap-bg: transparent;
+  padding: 1rem;
+  transition: transform .2s ease;
+}
+.card-temp:hover { transform: translateY(-4px); }
+.card-temp .card-img-top { width: 100%; height: auto; border-radius: 20px; }
+.card-temp .card-title { font-size: 1.375rem; font-weight: 600; }
+.card-temp .card-text { color: var(--temp-muted); }
+.card-temp .card-footer { border-top: 1px solid var(--temp-line); }
+.card-temp .price { color: var(--temp-lime); font-weight: 700; font-size: 1.375rem; }
+.card-temp .badge { font-weight: 700; border-radius: 30px; padding: .45em .9em; }
+.card-temp .text-bg-primary { color: var(--temp-bg) !important; }
+.btn-outline-light {
+  --bs-btn-color: var(--temp-ink);
+  --bs-btn-border-color: var(--temp-ink);
+  --bs-btn-hover-color: var(--temp-bg);
+  --bs-btn-hover-bg: var(--temp-lime);
+  --bs-btn-hover-border-color: var(--temp-lime);
+}
+
+/* ---------- 4. Carousel отзывов ---------- */
+.carousel-reviews {
+  background: var(--temp-bg);
+  color: var(--temp-ink);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 3.5rem 12%;
+}
+.review { margin: 0; min-height: 9rem; }
+.review p { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: clamp(1.1rem, 2.2vw, 1.5rem); line-height: 1.4; }
+.review footer { color: var(--temp-lime); font-weight: 500; }
+.carousel-reviews .carousel-control-prev,
+.carousel-reviews .carousel-control-next { width: 9%; }
+
+/* ---------- 5. Forms ---------- */
+.form-temp {
+  background: #fff;
+  border-radius: var(--bs-border-radius-lg);
+  padding: 2rem 1.5rem;
+}
+.form-temp .form-label { font-weight: 700; }
+.form-temp .form-control,
+.form-temp .form-select {
+  min-height: 3.5rem;
+  border: 1.5px solid #d3cfc4;
+  border-radius: 14px;
+  font-size: 1.0625rem;
+}
+.form-temp .form-control:focus,
+.form-temp .form-select:focus,
+.form-temp .form-check-input:focus {
+  border-color: var(--temp-bg);
+  box-shadow: 0 0 0 .25rem rgba(200, 242, 90, .6);
+}
+.form-temp .form-check-input:checked { background-color: var(--temp-bg); border-color: var(--temp-bg); }
+.form-temp .form-range::-webkit-slider-thumb { background-color: var(--temp-bg); }
+.form-temp .form-range::-moz-range-thumb { background-color: var(--temp-bg); }
+
+/* ---------- Подвал ---------- */
+.footer-temp {
+  background: var(--temp-bg);
+  color: var(--temp-muted);
+  padding-block: 1.5rem;
+  font-size: .9rem;
+}
+.footer-temp a { color: var(--temp-lime); text-decoration: none; }
+
+@media (max-width: 767.98px) {
+  .carousel-temp .slide { justify-content: center; align-items: flex-start; padding: 2rem 0 0; height: 24rem; }
+  .slide-img { max-width: 75%; }
+  .carousel-temp .carousel-caption { max-width: 84%; bottom: 2.5rem; transform: none; }
+  .form-temp { padding: 1.5rem 1rem; }
+}
+
+/* Рамка у чекбоксов и переключателя, иначе на белом фоне их не видно */
+.form-temp .form-check-input { border: 1.5px solid #8a8577; }

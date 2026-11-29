@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТЕМП: беговые кроссовки с примеркой дома</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <!-- Лендинг ТЕМП из ЛР11, в ЛР12 добавлена работа с DOM и Fetch API -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Экран 1: первый экран -->
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <img class="track-1" src="img/track-1.svg" width="760" height="760" alt="">
+      <span class="track-2"></span>
+      <img class="disc" src="img/disc.svg" width="440" height="440" alt="">
+      <img class="shoe" src="img/shoe.svg" width="420" height="210" alt="">
+      <div class="weight-badge"><b>240 г</b><span>вес пары 42 р-ра</span></div>
+    </div>
+
+    <div class="container">
+      <nav class="navbar navbar-expand-xl navbar-dark header">
+        <a class="logo" href="#">ТЕМП</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-xl-auto">
+            <li class="nav-item"><a class="nav-link" href="#models">Модели</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tech">Технологии</a></li>
+            <li class="nav-item"><a class="nav-link" href="#steps">Как подобрать</a></li>
+            <li class="nav-item"><a class="nav-link" href="#models">Отзывы</a></li>
+            <li class="nav-item"><a class="nav-link" href="#form">Доставка</a></li>
+          </ul>
+          <a class="phone" href="tel:88000000000">8 800 000-00-00</a>
+        </div>
+      </nav>
+
+      <div class="offer">
+        <span class="tag"><img src="img/dot.svg" width="8" height="8" alt="">Новая модель осень 2026</span>
+        <h1 id="slogan">Беги дальше.<br>Устанешь позже.</h1>
+        <p class="sub">Кроссовки ТЕМП Город: 240 граммов, мягкая амортизация на асфальте и примерка двух размеров дома перед оплатой.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-temp" href="#form">Подобрать пару</a>
+          <a class="btn btn-temp-outline" href="#models">Смотреть модели</a>
+        </div>
+        <button type="button" class="btn-text" id="sloganBtn">Другой слоган ↻</button>
+        <div class="stats">
+          <div><b>240 г</b><span>вес кроссовка</span></div>
+          <div><b>8 мм</b><span>перепад пятка-носок</span></div>
+          <div><b>14 дней</b><span>на возврат</span></div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-down" href="#tech">Листайте<img src="img/arrow-down.svg" width="24" height="24" alt=""></a>
+  </section>
+
+  <!-- Экран 2: преимущества -->
+  <section class="block block-sand" id="tech">
+    <div class="container">
+      <p class="eyebrow">Почему ТЕМП</p>
+      <h2 class="block-title">Три детали, которые чувствуются с первого километра</h2>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="benefit"><span class="benefit-icon"></span><h3>Мягкая амортизация</h3><p>Пена в подошве гасит удар об асфальт, колени устают меньше даже на длинной дистанции.</p></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="benefit"><span class="benefit-icon"></span><h3>Дышащий верх</h3><p>Сетка пропускает воздух: нога остаётся сухой и в жару, и на интервальной тренировке.</p></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="benefit"><span class="benefit-icon"></span><h3>Видно в темноте</h3><p>Светоотражающие вставки на пятке и носке делают бегуна заметным на вечерней пробежке.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 3: модели -->
+  <section class="block block-dark" id="models">
+    <div class="container">
+      <p class="eyebrow">Модели</p>
+      <h2 class="block-title">Подберите пару под свой маршрут</h2>
+      <p class="api-status" id="apiStatus" role="status">Загружаем модели из каталога…</p>
+      <!-- Карточки ниже показываются, если каталог не загрузился. После ответа API main.js собирает их заново -->
+      <div class="row g-4" id="modelsList">
+        <div class="col-lg-4">
+          <div class="card model-card">
+            <img src="img/model-card.svg" class="card-img-top" width="320" height="200" alt="ТЕМП Город">
+            <div class="card-body">
+              <h3 class="card-title">ТЕМП Город</h3>
+              <p class="card-text">Для ежедневных пробежек по асфальту и парку. Лёгкая и мягкая.</p>
+              <div class="d-flex justify-content-between align-items-center"><span class="price">7 990 ₽</span><a class="btn btn-mini" href="#form">В корзину</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card model-card">
+            <img src="img/model-card.svg" class="card-img-top" width="320" height="200" alt="ТЕМП Трейл">
+            <div class="card-body">
+              <h3 class="card-title">ТЕМП Трейл</h3>
+              <p class="card-text">Протектор для грунта и мокрой травы, усиленный носок.</p>
+              <div class="d-flex justify-content-between align-items-center"><span class="price">9 490 ₽</span><a class="btn btn-mini" href="#form">В корзину</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card model-card">
+            <img src="img/model-card.svg" class="card-img-top" width="320" height="200" alt="ТЕМП Старт">
+            <div class="card-body">
+              <h3 class="card-title">ТЕМП Старт</h3>
+              <p class="card-text">Облегчённая модель для забегов на 5 и 10 км.</p>
+              <div class="d-flex justify-content-between align-items-center"><span class="price">10 990 ₽</span><a class="btn btn-mini" href="#form">В корзину</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 4: как подобрать -->
+  <section class="block block-sand" id="steps">
+    <div class="container">
+      <p class="eyebrow">Как заказать</p>
+      <h2 class="block-title">Примерка дома за четыре шага</h2>
+      <button type="button" class="btn btn-step" id="sizeBtn" aria-pressed="false">Я знаю свой размер</button>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3"><div class="step"><b>01</b><h3 class="step-title">Выберите модель</h3><p class="step-text">Город, Трейл или Старт: под асфальт, грунт или забег.</p></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="step"><b>02</b><h3 class="step-title">Закажите два размера</h3><p class="step-text">Если сомневаетесь, курьер привезёт соседние размеры.</p></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="step"><b>03</b><h3 class="step-title">Примерьте дома</h3><p class="step-text">Пробегитесь по квартире, курьер подождёт 15 минут.</p></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="step"><b>04</b><h3 class="step-title">Оплатите одну пару</h3><p class="step-text">Подошедшую пару оставьте, вторую курьер заберёт.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 5: заявка и подвал -->
+  <section class="block block-lime" id="form">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="block-title mb-3">Не знаете свой размер?</h2>
+          <p class="lead-text">Оставьте телефон: консультант перезвонит за 15 минут и поможет подобрать модель и размер.</p>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <form class="lead-form needs-validation" id="leadForm" novalidate>
+            <label class="visually-hidden" for="leadName">Ваше имя</label>
+            <input class="form-control" id="leadName" type="text" placeholder="Ваше имя" required>
+            <label class="visually-hidden" for="leadPhone">Телефон</label>
+            <input class="form-control" id="leadPhone" type="tel" placeholder="+7 (___) ___-__-__" pattern="[\d\s\(\)\+\-]{10,}" required>
+            <button class="btn btn-temp w-100" type="submit">Подобрать размер</button>
+            <p class="note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+          </form>
+          <div class="lead-thanks" id="leadThanks" hidden></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span class="footer-logo">ТЕМП</span>
+        <ul class="nav">
+          <li class="nav-item"><a class="nav-link" href="#">ВКонтакте</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Telegram</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Доставка и возврат</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Политика конфиденциальности</a></li>
+        </ul>
+        <span class="copy">© 2026 Учебный проект. С. Васянин</span>
+      </footer>
+    </div>
+  </section>
+
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

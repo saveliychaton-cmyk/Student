@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ТЕМП: компоненты Bootstrap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 подключён локально, свои стили идут после него -->
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Навигация между страницами работы -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-temp">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ТЕМП</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Компоненты</a></li>
+          <li class="nav-item"><a class="nav-link" href="site.html">Сайт по шаблону</a></li>
+          <li class="nav-item"><a class="nav-link" href="temp.html">Вёрстка из Figma</a></li>
+        </ul>
+        <span class="navbar-text">Лабораторная работа · Васянин С.</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <header class="mb-5">
+      <p class="eyebrow">Задания 1–3</p>
+      <h1 class="page-title">Компоненты Bootstrap 5.3 на странице ТЕМП</h1>
+      <p class="lead text-body-secondary">Пять компонентов по порядку из задания: Carousel, Buttons, Card, Carousel, Forms. Разметка взята из документации, внешний вид изменён в css/style.css.</p>
+    </header>
+
+    <!-- 1. CAROUSEL: слайдер с индикаторами, подписями и стрелками -->
+    <section class="component" id="carousel-1">
+      <h2 class="component-title"><span>01</span> Carousel</h2>
+      <div id="heroCarousel" class="carousel slide carousel-temp" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+          <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="5000">
+            <div class="slide slide-dark">
+              <img src="img/shoe.svg" class="slide-img" width="420" height="210" alt="Кроссовок ТЕМП Город">
+            </div>
+            <div class="carousel-caption text-start">
+              <h3>ТЕМП Город</h3>
+              <p>240 граммов и мягкая амортизация на асфальте.</p>
+            </div>
+          </div>
+          <div class="carousel-item" data-bs-interval="5000">
+            <div class="slide slide-lime">
+              <img src="img/shoe.svg" class="slide-img" width="420" height="210" alt="Кроссовок ТЕМП Трейл">
+            </div>
+            <div class="carousel-caption text-start">
+              <h3>ТЕМП Трейл</h3>
+              <p>Протектор для грунта и мокрой травы.</p>
+            </div>
+          </div>
+          <div class="carousel-item" data-bs-interval="5000">
+            <div class="slide slide-sand">
+              <img src="img/shoe.svg" class="slide-img" width="420" height="210" alt="Кроссовок ТЕМП Старт">
+            </div>
+            <div class="carousel-caption text-start">
+              <h3>ТЕМП Старт</h3>
+              <p>Облегчённая модель для забегов на 5 и 10 км.</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Назад</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Вперёд</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. BUTTONS: варианты, размеры, состояния и группа -->
+    <section class="component" id="buttons">
+      <h2 class="component-title"><span>02</span> Buttons</h2>
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        <button type="button" class="btn btn-primary">Подобрать пару</button>
+        <button type="button" class="btn btn-outline-primary">Смотреть модели</button>
+        <button type="button" class="btn btn-dark">В корзину</button>
+        <button type="button" class="btn btn-outline-dark">Сравнить</button>
+        <button type="button" class="btn btn-link">Таблица размеров</button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <button type="button" class="btn btn-primary btn-lg">Большая кнопка</button>
+        <button type="button" class="btn btn-primary">Обычная</button>
+        <button type="button" class="btn btn-primary btn-sm">Маленькая</button>
+        <button type="button" class="btn btn-primary" disabled>Нет в наличии</button>
+      </div>
+      <div class="btn-group" role="group" aria-label="Выбор размера">
+        <input type="radio" class="btn-check" name="size" id="size41" autocomplete="off">
+        <label class="btn btn-outline-dark" for="size41">41</label>
+        <input type="radio" class="btn-check" name="size" id="size42" autocomplete="off" checked>
+        <label class="btn btn-outline-dark" for="size42">42</label>
+        <input type="radio" class="btn-check" name="size" id="size43" autocomplete="off">
+        <label class="btn btn-outline-dark" for="size43">43</label>
+        <input type="radio" class="btn-check" name="size" id="size44" autocomplete="off">
+        <label class="btn btn-outline-dark" for="size44">44</label>
+      </div>
+    </section>
+
+    <!-- 3. CARD: карточки моделей на сетке -->
+    <section class="component" id="cards">
+      <h2 class="component-title"><span>03</span> Card</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card card-temp h-100">
+            <img src="img/model-card.svg" class="card-img-top" width="320" height="200" alt="ТЕМП Город">
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">Хит</span>
+              <h3 class="card-title">ТЕМП Город</h3>
+              <p class="card-text">Для ежедневных пробежек по асфальту и парку. Лёгкая и мягкая.</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+              <span class="price">7 990 ₽</span>
+              <a href="#" class="btn btn-outline-light btn-sm">В корзину</a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card card-temp h-100">
+            <img src="img/model-card.svg" class="card-img-top" width="320" height="200" alt="ТЕМП Трейл">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">Грунт</span>
+              <h3 class="card-title">ТЕМП Трейл</h3>
+              <p class="card-text">Протектор для грунта и мокрой травы, усиленный носок.</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+              <span class="price">9 490 ₽</span>
+              <a href="#" class="btn btn-outline-light btn-sm">В корзину</a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card card-temp h-100">
+            <img src="img/model-card.svg" class="card-img-top" width="320" height="200" alt="ТЕМП Старт">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">Забег</span>
+              <h3 class="card-title">ТЕМП Старт</h3>
+              <p class="card-text">Облегчённая модель для забегов на 5 и 10 км.</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+              <span class="price">10 990 ₽</span>
+              <a href="#" class="btn btn-outline-light btn-sm">В корзину</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAROUSEL (второй): отзывы, переключение плавным затуханием -->
+    <section class="component" id="carousel-2">
+      <h2 class="component-title"><span>04</span> Carousel</h2>
+      <div id="reviewsCarousel" class="carousel slide carousel-fade carousel-reviews" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="6000">
+            <blockquote class="review">
+              <p>«Взял Город на полумарафон. После 21 км ноги не гудели, а на финише ещё хватило сил ускориться».</p>
+              <footer>Андрей, бегает 3 года</footer>
+            </blockquote>
+          </div>
+          <div class="carousel-item" data-bs-interval="6000">
+            <blockquote class="review">
+              <p>«Курьер привёз 38 и 39, я пробежалась по квартире и оставила 39. Возвращать ничего не пришлось».</p>
+              <footer>Марина, начинающая бегунья</footer>
+            </blockquote>
+          </div>
+          <div class="carousel-item" data-bs-interval="6000">
+            <blockquote class="review">
+              <p>«Трейл держит на мокрой траве в Битцевском парке. Носок не промокает в мелких лужах».</p>
+              <footer>Илья, трейлраннер</footer>
+            </blockquote>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Предыдущий отзыв</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Следующий отзыв</span>
+        </button>
+      </div>
+      <p class="small text-body-secondary mt-2">Отзывы придуманы для учебного бренда.</p>
+    </section>
+
+    <!-- 5. FORMS: заявка на подбор размера с проверкой полей -->
+    <section class="component" id="forms">
+      <h2 class="component-title"><span>05</span> Forms</h2>
+      <form class="form-temp needs-validation" novalidate>
+        <div class="row g-3">
+        <div class="col-md-6">
+          <label for="name" class="form-label">Ваше имя</label>
+          <input type="text" class="form-control" id="name" placeholder="Савелий" required>
+          <div class="invalid-feedback">Напишите, как к вам обращаться.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="phone" class="form-label">Телефон</label>
+          <input type="tel" class="form-control" id="phone" placeholder="+7 (___) ___-__-__" pattern="[\d\s\(\)\+\-]{10,}" required>
+          <div class="invalid-feedback">Укажите номер, чтобы консультант мог перезвонить.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="model" class="form-label">Модель</label>
+          <select class="form-select" id="model" required>
+            <option value="" selected disabled>Выберите модель</option>
+            <option>ТЕМП Город</option>
+            <option>ТЕМП Трейл</option>
+            <option>ТЕМП Старт</option>
+          </select>
+          <div class="invalid-feedback">Выберите модель.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="distance" class="form-label">Пробег в неделю: <output id="distanceValue">20</output> км</label>
+          <input type="range" class="form-range" id="distance" min="0" max="100" step="5" value="20">
+        </div>
+        <div class="col-12">
+          <span class="form-label d-block">Где бегаете</span>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="road" checked>
+            <label class="form-check-label" for="road">Асфальт</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="trail">
+            <label class="form-check-label" for="trail">Грунт</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="track">
+            <label class="form-check-label" for="track">Стадион</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="twoSizes" checked>
+            <label class="form-check-label" for="twoSizes">Привезти два размера на примерку</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="agree" required>
+            <label class="form-check-label" for="agree">Согласен на обработку персональных данных</label>
+            <div class="invalid-feedback">Без согласия заявку отправить нельзя.</div>
+          </div>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary btn-lg" type="submit">Подобрать размер</button>
+        </div>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer-temp">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2026 Учебный проект. С. Васянин</span>
+      <a href="#">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ТЕМП: беговые кроссовки с примеркой дома. Учебный сайт на шаблоне Carousel из Bootstrap 5.3.">
+  <title>ТЕМП: беговые кроссовки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <!-- Стили шаблона Carousel, переведённые и адаптированные под ТЕМП -->
+  <link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<header data-bs-theme="dark">
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">ТЕМП</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="#models">Модели</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fitting">Примерка</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Компоненты</a></li>
+          <li class="nav-item"><a class="nav-link" href="temp.html">Лендинг из Figma</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Найти модель" aria-label="Поиск">
+          <button class="btn btn-outline-light" type="submit">Найти</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <div id="myCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
+      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+      <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active slide-1">
+        <img class="carousel-shoe" src="img/shoe.svg" width="420" height="210" alt="">
+        <div class="container">
+          <div class="carousel-caption text-start">
+            <h1>Беги дальше. Устанешь позже.</h1>
+            <p class="opacity-75">ТЕМП Город весит 240 граммов и мягко гасит удар об асфальт.</p>
+            <p><a class="btn btn-lg btn-primary" href="#models">Подобрать пару</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item slide-2">
+        <img class="carousel-shoe" src="img/shoe.svg" width="420" height="210" alt="">
+        <div class="container">
+          <div class="carousel-caption">
+            <h1>Примерка дома, оплата потом.</h1>
+            <p>Курьер привезёт два размера и подождёт 15 минут, пока вы пробежитесь по квартире.</p>
+            <p><a class="btn btn-lg btn-dark" href="#fitting">Как это работает</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item slide-3">
+        <img class="carousel-shoe" src="img/shoe.svg" width="420" height="210" alt="">
+        <div class="container">
+          <div class="carousel-caption text-end">
+            <h1>Три модели под три маршрута.</h1>
+            <p>Город для асфальта, Трейл для грунта, Старт для забегов на 5 и 10 км.</p>
+            <p><a class="btn btn-lg btn-primary" href="#models">Смотреть модели</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Назад</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Вперёд</span>
+    </button>
+  </div>
+
+  <!-- Маркетинговый блок и фичи
+  ================================================== -->
+  <div class="container marketing" id="models">
+
+    <!-- Три колонки под каруселью -->
+    <div class="row">
+      <div class="col-lg-4">
+        <img class="rounded-circle model-circle" src="img/model-card.svg" width="140" height="140" alt="ТЕМП Город">
+        <h2 class="fw-normal">ТЕМП Город</h2>
+        <p>Для ежедневных пробежек по асфальту и парку. Лёгкая и мягкая модель. 7 990 ₽.</p>
+        <p><a class="btn btn-secondary" href="#">Подробнее &raquo;</a></p>
+      </div><!-- /.col-lg-4 -->
+      <div class="col-lg-4">
+        <img class="rounded-circle model-circle" src="img/model-card.svg" width="140" height="140" alt="ТЕМП Трейл">
+        <h2 class="fw-normal">ТЕМП Трейл</h2>
+        <p>Протектор для грунта и мокрой травы, усиленный носок. 9 490 ₽.</p>
+        <p><a class="btn btn-secondary" href="#">Подробнее &raquo;</a></p>
+      </div><!-- /.col-lg-4 -->
+      <div class="col-lg-4">
+        <img class="rounded-circle model-circle" src="img/model-card.svg" width="140" height="140" alt="ТЕМП Старт">
+        <h2 class="fw-normal">ТЕМП Старт</h2>
+        <p>Облегчённая модель для забегов на 5 и 10 км. 10 990 ₽.</p>
+        <p><a class="btn btn-secondary" href="#">Подробнее &raquo;</a></p>
+      </div><!-- /.col-lg-4 -->
+    </div><!-- /.row -->
+
+
+    <!-- НАЧАЛО ФИЧ -->
+
+    <hr class="featurette-divider">
+
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1">Мягкая амортизация. <span class="text-body-secondary">Колени скажут спасибо.</span></h2>
+        <p class="lead">Пена в подошве гасит удар об асфальт, поэтому ноги устают меньше даже на длинной дистанции. Перепад пятка-носок 8 мм подходит для бега с приземлением на пятку.</p>
+      </div>
+      <div class="col-md-5">
+        <div class="featurette-image"><img src="img/shoe.svg" width="420" height="210" alt="Подошва кроссовка ТЕМП"></div>
+      </div>
+    </div>
+
+    <hr class="featurette-divider">
+
+    <div class="row featurette" id="fitting">
+      <div class="col-md-7 order-md-2">
+        <h2 class="featurette-heading fw-normal lh-1">Примерка дома. <span class="text-body-secondary">Платите за одну пару.</span></h2>
+        <p class="lead">Закажите два соседних размера. Курьер подождёт 15 минут, пока вы пробежитесь по квартире, и заберёт пару, которая не подошла. На возврат есть 14 дней.</p>
+      </div>
+      <div class="col-md-5 order-md-1">
+        <div class="featurette-image featurette-image-lime"><img src="img/shoe.svg" width="420" height="210" alt="Кроссовок на примерке"></div>
+      </div>
+    </div>
+
+    <hr class="featurette-divider">
+
+    <div class="row featurette">
+      <div class="col-md-7">
+        <h2 class="featurette-heading fw-normal lh-1">Видно в темноте. <span class="text-body-secondary">Бегайте после работы.</span></h2>
+        <p class="lead">Светоотражающие вставки на пятке и носке делают бегуна заметным для водителей и велосипедистов на вечерней пробежке.</p>
+      </div>
+      <div class="col-md-5">
+        <div class="featurette-image featurette-image-dark"><img src="img/shoe.svg" width="420" height="210" alt="Кроссовок со светоотражающими вставками"></div>
+      </div>
+    </div>
+
+    <hr class="featurette-divider">
+
+    <!-- /КОНЕЦ ФИЧ -->
+
+  </div><!-- /.container -->
+
+
+  <!-- ПОДВАЛ -->
+  <footer class="container">
+    <p class="float-end"><a href="#">Наверх</a></p>
+    <p>&copy; 2026 ТЕМП, учебный проект С. Васянина &middot; <a href="#">Конфиденциальность</a> &middot; <a href="#">Условия</a></p>
+  </footer>
+</main>
+
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

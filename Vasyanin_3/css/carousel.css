@@ -1,0 +1,138 @@
+/* Стили шаблона Carousel из примеров Bootstrap 5.3,
+   комментарии переведены, цвета и шрифты заменены на фирменные ТЕМП */
+
+:root {
+  --temp-bg: #101828;
+  --temp-lime: #c8f25a;
+  --temp-sand: #f4f1ea;
+}
+
+/* ОБЩИЕ СТИЛИ
+-------------------------------------------------- */
+/* Отступ под фиксированное меню и под подвалом */
+body {
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+  font-family: "Manrope", system-ui, sans-serif;
+  background-color: var(--temp-sand);
+}
+h1, h2, .navbar-brand { font-family: "Unbounded", sans-serif; }
+.navbar-brand { color: var(--temp-lime) !important; font-weight: 700; letter-spacing: .04em; }
+.navbar.bg-dark { background-color: var(--temp-bg) !important; }
+
+/* Кнопки в фирменных цветах */
+.btn-primary {
+  --bs-btn-color: var(--temp-bg);
+  --bs-btn-bg: var(--temp-lime);
+  --bs-btn-border-color: var(--temp-lime);
+  --bs-btn-hover-color: var(--temp-bg);
+  --bs-btn-hover-bg: #b4dd45;
+  --bs-btn-hover-border-color: #b4dd45;
+  --bs-btn-active-color: var(--temp-bg);
+  --bs-btn-active-bg: #a3cc36;
+  --bs-btn-active-border-color: #a3cc36;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: 40px;
+}
+main a:not(.btn) { color: #4d6410; }
+.btn-dark, .btn-secondary, .btn-outline-light { --bs-btn-border-radius: 40px; --bs-btn-font-weight: 700; }
+.btn-secondary { --bs-btn-bg: var(--temp-bg); --bs-btn-border-color: var(--temp-bg); }
+
+
+/* НАСТРОЙКА КАРУСЕЛИ
+-------------------------------------------------- */
+
+/* Отступ под каруселью */
+.carousel {
+  margin-bottom: 4rem;
+}
+/* Картинка позиционируется абсолютно, поэтому подпись поднимаем выше */
+.carousel-caption {
+  bottom: 3rem;
+  z-index: 10;
+}
+
+/* Высота слайда задаётся явно из-за абсолютного позиционирования */
+.carousel-item {
+  height: 32rem;
+}
+.slide-1 { background-color: var(--temp-bg); }
+.slide-2 { background-color: var(--temp-lime); }
+.slide-3 { background-color: #2a3546; }
+.slide-2 .carousel-caption { color: var(--temp-bg); }
+
+/* Кроссовок вместо серой заглушки шаблона */
+.carousel-shoe {
+  position: absolute;
+  top: 3.5rem;
+  left: 50%;
+  width: min(420px, 70%);
+  height: auto;
+  transform: translateX(-50%) rotate(-8deg);
+  opacity: .9;
+}
+
+
+/* МАРКЕТИНГОВЫЙ БЛОК
+-------------------------------------------------- */
+
+/* Центрируем текст в трёх колонках под каруселью */
+.marketing .col-lg-4 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.marketing .col-lg-4 p {
+  margin-right: .75rem;
+  margin-left: .75rem;
+}
+.model-circle { object-fit: cover; margin-bottom: 1rem; }
+
+
+/* Фичи
+------------------------- */
+
+.featurette-divider {
+  margin: 5rem 0; /* Увеличиваем отступы у <hr> */
+}
+
+/* Чуть сжимаем буквы в заголовках фич */
+.featurette-heading {
+  letter-spacing: -.05rem;
+}
+
+/* Блок с картинкой вместо квадратной заглушки 500×500 */
+.featurette-image {
+  aspect-ratio: 1 / 1;
+  max-width: 500px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background-color: #e6e0d2;
+}
+.featurette-image img { width: 80%; height: auto; transform: rotate(-8deg); }
+.featurette-image-lime { background-color: var(--temp-lime); }
+.featurette-image-dark { background-color: var(--temp-bg); }
+
+
+/* АДАПТИВНОСТЬ
+-------------------------------------------------- */
+
+@media (min-width: 40em) {
+  /* Увеличиваем текст в подписях карусели */
+  .carousel-caption p {
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .featurette-heading {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 62em) {
+  .featurette-heading {
+    margin-top: 7rem;
+  }
+}
